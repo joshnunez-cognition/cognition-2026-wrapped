@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cognition &amp; Devin — 2026 Wrapped</title>
+<meta name="description" content="Three mega-rounds. $1.4B+ run-rate. 108 release drops. One unforgettable year where cloud agents became a team of coworkers." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://joshnunez-cognition.github.io/cognition-2026-wrapped/" />
+<meta property="og:title" content="Cognition &amp; Devin — 2026 Wrapped" />
+<meta property="og:description" content="Three mega-rounds. $1.4B+ run-rate. 108 release drops. One unforgettable year where cloud agents became a team of coworkers." />
+<meta property="og:image" content="https://joshnunez-cognition.github.io/cognition-2026-wrapped/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cognition &amp; Devin — 2026 Wrapped" />
+<meta name="twitter:description" content="Three mega-rounds. $1.4B+ run-rate. 108 release drops. One unforgettable year where cloud agents became a team of coworkers." />
+<meta name="twitter:image" content="https://joshnunez-cognition.github.io/cognition-2026-wrapped/og-image.png" />
+<style>
+  :root {
+    --emerald: #00DB65;
+    --mint: #18E299;
+    --teal: #00B0BB;
+    --cobalt: #317CFF;
+    --violet: #8B5CF6;
+    --coral: #FF4D6D;
+    --amber: #FFB703;
+    --lime: #CCFF00;
+    --obsidian: #090A0F;
+    --card-w: min(460px, 94vw);
+    --card-h: min(820px, 92vh);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05060A;
+    color: #fff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Ambient outer backdrop that shifts with each slide */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(0, 219, 101, 0.22), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(49, 124, 255, 0.22), transparent 50%),
+                #05060A;
+    transition: background 0.8s ease;
+    filter: saturate(1.2);
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  /* Side nav arrows on desktop */
+  .nav-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .nav-arrow:hover {
+    background: rgba(255,255,255,0.18);
+    transform: scale(1.08);
+  }
+  .nav-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
+    transform: none;
+  }
+
+  /* Story phone/card container */
+  .story-frame {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255,255,255,0.12);
+    background: #0B0D14;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Spotify-style progress bars */
+  .progress-bar-row {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    z-index: 30;
+    display: flex;
+    gap: 5px;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 3.5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.26);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #fff;
+    border-radius: 99px;
+    transition: width 0.08s linear;
+  }
+  .progress-seg.done .progress-fill { width: 100%; }
+
+  /* Header bar: Cognition lockup top-left + controls top-right */
+  .story-header {
+    position: absolute;
+    top: 24px;
+    left: 18px;
+    right: 18px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .brand-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-wordmark {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+  }
+  .brand-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.28);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.22); }
+  .icon-btn.playing {
+    background: rgba(0, 219, 101, 0.25);
+    border-color: rgba(0, 219, 101, 0.75);
+    box-shadow: 0 0 14px rgba(0, 219, 101, 0.45);
+    animation: beatPulse 0.476s ease-out infinite;
+  }
+  @keyframes beatPulse {
+    0% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  /* Standard Cognition Footer */
+  .story-footer {
+    position: absolute;
+    bottom: 11px;
+    left: 18px;
+    right: 18px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    font-size: 8.5px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+  }
+  .slide-counter {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Invisible tap zones for left/right story navigation */
+  .tap-zone-left, .tap-zone-right {
+    position: absolute;
+    top: 66px;
+    bottom: 50px;
+    z-index: 15;
+    cursor: pointer;
+  }
+  .tap-zone-left { left: 0; width: 24%; }
+  .tap-zone-right { right: 0; width: 24%; }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  /* Slides container */
+  .slides-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 66px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.03);
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .slide::-webkit-scrollbar { display: none; }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 10;
+  }
+
+  /* Kinetic entrance stagger */
+  .slide .anim {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide.active .anim {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .slide.active .anim.d1 { transition-delay: 0.06s; }
+  .slide.active .anim.d2 { transition-delay: 0.15s; }
+  .slide.active .anim.d3 { transition-delay: 0.24s; }
+  .slide.active .anim.d4 { transition-delay: 0.33s; }
+  .slide.active .anim.d5 { transition-delay: 0.42s; }
+  .slide.active .anim.d6 { transition-delay: 0.50s; }
+
+  /* Decorative kinetic background shapes */
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb 9s ease-in-out infinite alternate;
+  }
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(18px, -22px) scale(1.12); }
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .slide-inner {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    gap: 14px;
+  }
+  .slide-inner.top-align {
+    justify-content: center;
+    padding-top: 0;
+  }
+
+  /* Typography */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    opacity: 0.85;
+  }
+  .hero-title {
+    font-size: clamp(34px, 7.5vw, 48px);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .mega-stat {
+    font-size: clamp(54px, 13vw, 76px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+  .subhead {
+    font-size: 14.5px;
+    line-height: 1.45;
+    opacity: 0.88;
+    font-weight: 450;
+  }
+
+  /* Slide-specific vibrant Wrapped themes */
+  .s-cover {
+    background: linear-gradient(155deg, #071318 0%, #09201B 48%, #0C1430 100%);
+  }
+  .s-funding {
+    background: linear-gradient(155deg, #0B0820 0%, #1B0F47 45%, #3B0764 100%);
+  }
+  .s-revenue {
+    background: linear-gradient(155deg, #041F15 0%, #063D28 50%, #0A2540 100%);
+  }
+  .s-releases {
+    background: linear-gradient(155deg, #160A2C 0%, #102554 55%, #071426 100%);
+  }
+  .s-models {
+    background: linear-gradient(155deg, #090D1A 0%, #161B33 50%, #1E1038 100%);
+  }
+  .s-security {
+    background: linear-gradient(155deg, #1F0610 0%, #3A0A1E 50%, #14081A 100%);
+  }
+  .s-velocity {
+    background: linear-gradient(155deg, #0F172A 0%, #0B3A3D 55%, #06281E 100%);
+  }
+  .s-customers-1 {
+    background: linear-gradient(155deg, #0B1224 0%, #142B5E 55%, #0B1736 100%);
+  }
+  .s-customers-2 {
+    background: linear-gradient(155deg, #1C0D2E 0%, #3D1252 50%, #1A1033 100%);
+  }
+  .s-fun {
+    background: linear-gradient(155deg, #101014 0%, #1F1235 45%, #0A2A24 100%);
+  }
+  .s-timeline {
+    background: linear-gradient(155deg, #080E1A 0%, #101F38 55%, #0B1726 100%);
+  }
+  .s-poster {
+    background: linear-gradient(155deg, #06070B 0%, #101420 100%);
+  }
+
+  /* Pill / Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.16);
+    width: fit-content;
+  }
+  .badge.lime { background: var(--lime); color: #090A0F; border-color: transparent; }
+  .badge.emerald { background: var(--emerald); color: #04170D; border-color: transparent; }
+  .badge.coral { background: var(--coral); color: #fff; border-color: transparent; }
+  .badge.cobalt { background: var(--cobalt); color: #fff; border-color: transparent; }
+  .badge.amber { background: var(--amber); color: #160D00; border-color: transparent; }
+
+  /* Primary CTA Button */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: none;
+    background: var(--emerald);
+    color: #041A0E;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 219, 101, 0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    z-index: 25;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(0, 219, 101, 0.48);
+  }
+  .cta-btn.secondary {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: none;
+  }
+  .cta-btn.secondary:hover { background: rgba(255,255,255,0.2); }
+
+  /* Glass cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+    padding: 12px 14px;
+    backdrop-filter: blur(12px);
+  }
+
+  /* Funding timeline cards */
+  .round-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .round-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .round-row.highlight {
+    background: linear-gradient(90deg, rgba(204,255,0,0.2), rgba(0,219,101,0.15));
+    border-color: rgba(204,255,0,0.55);
+  }
+  .round-left { display: flex; flex-direction: column; gap: 2px; }
+  .round-name { font-size: 13px; font-weight: 800; }
+  .round-meta { font-size: 10.5px; opacity: 0.75; }
+  .round-val {
+    text-align: right;
+    font-family: var(--font-mono);
+  }
+  .round-val .big { font-size: 16px; font-weight: 900; color: var(--lime); }
+  .round-val .small { font-size: 10px; opacity: 0.75; display: block; }
+
+  /* Revenue animated bar chart */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    height: 175px;
+    padding: 14px 10px 8px;
+    background: rgba(0,0,0,0.24);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+  }
+  .bar-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .bar-val {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .bar-track {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .bar-fill {
+    width: 78%;
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(180deg, var(--emerald), var(--teal));
+    height: 0%;
+    transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bar-col.peak .bar-fill {
+    background: linear-gradient(180deg, var(--lime), var(--emerald));
+    box-shadow: 0 0 22px rgba(0, 219, 101, 0.55);
+  }
+  .bar-lbl {
+    font-size: 9.5px;
+    opacity: 0.72;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Spotify "Top 5" ranked list */
+  .top-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.11);
+  }
+  .top-rank {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    min-width: 24px;
+    color: var(--emerald);
+  }
+  .top-body { flex: 1; }
+  .top-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .top-date {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    opacity: 0.65;
+    font-weight: 600;
+  }
+  .top-desc {
+    font-size: 11.5px;
+    opacity: 0.82;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+
+  /* Model cards */
+  .model-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .model-card {
+    padding: 12px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .model-card.full { grid-column: 1 / -1; }
+  .model-tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--mint);
+    text-transform: uppercase;
+  }
+  .model-name { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; }
+  .model-stat { font-size: 11.5px; opacity: 0.84; line-height: 1.35; }
+
+  /* Stat strip */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .stat-box {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.13);
+  }
+  .stat-box .num {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--lime);
+  }
+  .stat-box .lbl {
+    font-size: 10.5px;
+    opacity: 0.8;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+
+  /* Feature tag cloud */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .feat-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .feat-chip.pop {
+    background: rgba(0,219,101,0.18);
+    border-color: rgba(0,219,101,0.45);
+    color: #9EFFC6;
+  }
+
+  /* Customer cards */
+  .cust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .cust-card {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.075);
+    border: 1px solid rgba(255,255,255,0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cust-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .cust-metric {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--lime);
+  }
+  .cust-detail {
+    font-size: 10.5px;
+    opacity: 0.8;
+    line-height: 1.3;
+  }
+
+  /* Scrolling marquee of public customers */
+  .marquee-box {
+    overflow: hidden;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 9px 0;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: scrollMarquee 22s linear infinite;
+  }
+  @keyframes scrollMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.9);
+  }
+  .marquee-dot { color: var(--emerald); }
+
+  /* Aura orb */
+  .aura-orb {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    margin: 2px auto;
+    background: conic-gradient(from 180deg, #00DB65, #317CFF, #8B5CF6, #FF4D6D, #CCFF00, #00DB65);
+    filter: blur(0px);
+    box-shadow: 0 0 40px rgba(0,219,101,0.45), 0 0 70px rgba(139,92,246,0.35);
+    animation: spinAura 8s linear infinite;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aura-orb::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(0,219,101,0.4) 55%, rgba(15,15,28,0.85));
+  }
+  @keyframes spinAura {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Timeline list */
+  .timeline-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    max-height: 495px;
+    padding-right: 4px;
+    position: relative;
+    z-index: 25;
+  }
+  .timeline-scroll::-webkit-scrollbar { width: 4px; }
+  .timeline-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 99px; }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--emerald);
+  }
+  .tl-row.funding { border-left-color: var(--lime); background: rgba(204,255,0,0.08); }
+  .tl-row.sec { border-left-color: var(--coral); background: rgba(255,77,109,0.08); }
+  .tl-mo {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--mint);
+    text-transform: uppercase;
+  }
+  .tl-row.funding .tl-mo { color: var(--lime); }
+  .tl-row.sec .tl-mo { color: #FF8FA3; }
+  .tl-txt { font-size: 11.5px; line-height: 1.35; }
+  .tl-txt strong { color: #fff; }
+
+  /* Shareable Poster Card on Slide 12 */
+  .poster-card {
+    border-radius: 20px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.35s ease, color 0.35s ease;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .poster-card.theme-obsidian {
+    background: linear-gradient(145deg, #0A0F14 0%, #0E2920 55%, #111D3A 100%);
+    color: #fff;
+  }
+  .poster-card.theme-cobalt {
+    background: linear-gradient(145deg, #0B1B4B 0%, #1F51FF 58%, #4F1D9E 100%);
+    color: #fff;
+  }
+  .poster-card.theme-emerald {
+    background: linear-gradient(145deg, #00DB65 0%, #18E299 50%, #CCFF00 100%);
+    color: #06170E;
+  }
+  .poster-card.theme-cream {
+    background: linear-gradient(145deg, #FAF6EE 0%, #EFE8D8 100%);
+    color: #111318;
+  }
+  .poster-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .poster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .poster-stat {
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(128,128,128,0.14);
+  }
+  .poster-stat .v {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .poster-stat .k {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.78;
+  }
+  .poster-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .poster-cols h4 {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .poster-cols ol {
+    padding-left: 14px;
+    font-weight: 700;
+  }
+
+  .theme-swatches {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    z-index: 25;
+  }
+  .swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .swatch.active { transform: scale(1.18); border-color: #fff; box-shadow: 0 0 0 2px rgba(0,219,101,0.7); }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 25;
+  }
+  .action-row .cta-btn { flex: 1; padding: 11px 14px; font-size: 13px; }
+
+  /* Cover decorative rings */
+  .cover-emblem {
+    width: 84px;
+    height: 84px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #00DB65, #317CFF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 50px rgba(0, 219, 101, 0.35);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .nav-arrow { display: none; }
+    .stage { padding: 0; }
+    .story-frame {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-bg" id="ambientBg"></div>
+
+<div class="stage">
+  <button class="nav-arrow" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+
+  <div class="story-frame" id="storyFrame">
+    <!-- Top progress segments -->
+    <div class="progress-bar-row" id="progressRow"></div>
+
+    <!-- Top header: Cognition logo top-left + audio/pause controls top-right -->
+    <div class="story-header">
+      <div class="brand-lockup">
+        <div class="brand-icon">
+          <svg viewBox="0 0 425 425" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 159.333V91.3471C70 88.3592 71.594 85.5983 74.1816 84.1044L133.043 50.1205C135.631 48.6265 138.819 48.6265 141.407 50.1205L200.269 84.1044C202.856 85.5983 204.45 88.3592 204.45 91.3471V126.068C204.708 137.606 210.806 148.734 221.531 154.926C232.256 161.117 244.942 160.834 255.063 155.289L285.132 137.929C287.719 136.435 290.907 136.435 293.495 137.929L352.357 171.913C354.944 173.406 356.538 176.167 356.538 179.155V247.123C356.538 250.111 354.944 252.872 352.357 254.366L293.495 288.35C290.907 289.844 287.719 289.844 285.132 288.35L255.306 271.13C245.146 265.456 232.344 265.117 221.534 271.358C210.809 277.55 204.711 288.678 204.453 300.215V334.926C204.453 337.914 202.859 340.675 200.271 342.169L141.41 376.153C138.822 377.647 135.634 377.647 133.046 376.153L74.1845 342.169C71.5969 340.675 70.0028 337.914 70.0028 334.926V266.959C70.0029 263.971 71.5969 261.21 74.1845 259.716L133.046 225.732C135.634 224.238 138.822 224.238 141.41 225.732L171.547 243.132C181.656 248.638 194.306 248.906 205.005 242.729C215.815 236.488 221.922 225.231 222.088 213.595C221.83 202.057 215.732 189.737 205.008 183.545C194.283 177.353 181.597 177.636 171.476 183.181L141.269 200.72C138.67 202.229 135.461 202.228 132.864 200.716L74.1576 166.562C71.5835 165.065 70 162.311 70 159.333Z" fill="#00DB65"/>
+          </svg>
+        </div>
+        <span class="brand-wordmark">Cognition</span>
+        <span class="brand-pill">2026 Wrapped</span>
+      </div>
+      <div class="header-controls">
+        <button class="icon-btn" id="soundBtn" title="Toggle techno beat (M)" aria-label="Toggle techno beat">&#128263;</button>
+        <button class="icon-btn" id="playBtn" title="Pause / Resume autoplay (Space)" aria-label="Pause or play">&#10074;&#10074;</button>
+      </div>
+    </div>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Invisible tap zones -->
+    <div class="tap-zone-left" id="tapLeft" title="Previous"></div>
+    <div class="tap-zone-right" id="tapRight" title="Next"></div>
+
+    <div class="slides-wrap" id="slidesWrap">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide s-cover active" data-ambient="radial-gradient(circle at 20% 20%, rgba(0,219,101,0.3), transparent 50%), radial-gradient(circle at 80% 80%, rgba(49,124,255,0.3), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:260px;height:260px;background:#00DB65;top:-70px;right:-60px;"></div>
+        <div class="bg-orb" style="width:240px;height:240px;background:#317CFF;bottom:-80px;left:-60px;animation-delay:-3s;"></div>
+        <div class="slide-inner">
+          <div class="cover-emblem anim d1">
+            <svg viewBox="0 0 425 425" width="50" height="50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M70 159.333V91.3471C70 88.3592 71.594 85.5983 74.1816 84.1044L133.043 50.1205C135.631 48.6265 138.819 48.6265 141.407 50.1205L200.269 84.1044C202.856 85.5983 204.45 88.3592 204.45 91.3471V126.068C204.708 137.606 210.806 148.734 221.531 154.926C232.256 161.117 244.942 160.834 255.063 155.289L285.132 137.929C287.719 136.435 290.907 136.435 293.495 137.929L352.357 171.913C354.944 173.406 356.538 176.167 356.538 179.155V247.123C356.538 250.111 354.944 252.872 352.357 254.366L293.495 288.35C290.907 289.844 287.719 289.844 285.132 288.35L255.306 271.13C245.146 265.456 232.344 265.117 221.534 271.358C210.809 277.55 204.711 288.678 204.453 300.215V334.926C204.453 337.914 202.859 340.675 200.271 342.169L141.41 376.153C138.822 377.647 135.634 377.647 133.046 376.153L74.1845 342.169C71.5969 340.675 70.0028 337.914 70.0028 334.926V266.959C70.0029 263.971 71.5969 261.21 74.1845 259.716L133.046 225.732C135.634 224.238 138.822 224.238 141.41 225.732L171.547 243.132C181.656 248.638 194.306 248.906 205.005 242.729C215.815 236.488 221.922 225.231 222.088 213.595C221.83 202.057 215.732 189.737 205.008 183.545C194.283 177.353 181.597 177.636 171.476 183.181L141.269 200.72C138.67 202.229 135.461 202.228 132.864 200.716L74.1576 166.562C71.5835 165.065 70 162.311 70 159.333Z" fill="#061611"/>
+            </svg>
+          </div>
+          <span class="badge lime anim d2">YEAR IN REVIEW · DEC 2026</span>
+          <h1 class="hero-title anim d3" style="font-size:clamp(42px,10vw,56px);">
+            Cognition<br/>&amp; Devin<br/><span style="color:var(--emerald);">2026 Wrapped</span>
+          </h1>
+          <p class="subhead anim d4">
+            Three mega-rounds. $1.4B+ run-rate. 108 release drops. One unforgettable year where cloud agents became a team of coworkers.
+          </p>
+          <div class="anim d5" style="margin-top:8px;">
+            <button class="cta-btn" id="startBtn" style="width:100%;">Unwrap 2026 &#8594;</button>
+          </div>
+          <p class="anim d6" style="font-size:11px;opacity:0.55;text-align:center;">
+            Tap edges or use &#8592; &#8594; arrow keys · Space to pause
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: FUNDRAISING ROCKETSHIP -->
+      <section class="slide s-funding" data-ambient="radial-gradient(circle at 30% 20%, rgba(139,92,246,0.38), transparent 55%), radial-gradient(circle at 80% 80%, rgba(204,255,0,0.22), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:260px;height:260px;background:#8B5CF6;top:-60px;left:-60px;"></div>
+        <div class="bg-orb" style="width:220px;height:220px;background:#CCFF00;bottom:-60px;right:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:var(--lime);">01 / THE FUNDRAISING ROCKETSHIP</span>
+          <div class="anim d2">
+            <div class="mega-stat" style="color:var(--lime);">$<span class="count-up" data-target="78" data-decimals="0">0</span>B</div>
+            <p class="subhead" style="margin-top:4px;">Valuation — <strong>tripled in 6 months</strong> across 3 mega-rounds totaling <strong>$6B+ raised in 2026</strong>.</p>
+          </div>
+
+          <div class="round-list anim d3">
+            <div class="round-row highlight">
+              <div class="round-left">
+                <span class="round-name">Dec 2026 · $3B+ Round</span>
+                <span class="round-meta">Founders Fund, General Catalyst, Lightspeed, Khosla, Avenir</span>
+              </div>
+              <div class="round-val">
+                <span class="big">$78B</span>
+                <span class="small">valuation</span>
+              </div>
+            </div>
+            <div class="round-row">
+              <div class="round-left">
+                <span class="round-name">Sep 2026 · Series E ($2B+)</span>
+                <span class="round-meta">a16z, Accel, Founders Fund, General Catalyst, Avenir</span>
+              </div>
+              <div class="round-val">
+                <span class="big" style="color:#fff;">$48B</span>
+                <span class="small">valuation</span>
+              </div>
+            </div>
+            <div class="round-row">
+              <div class="round-left">
+                <span class="round-name">May 2026 · Series D ($1B+)</span>
+                <span class="round-meta">Lux Capital, General Catalyst, 8VC + existing backers</span>
+              </div>
+              <div class="round-val">
+                <span class="big" style="color:#fff;">$26B</span>
+                <span class="small">valuation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card anim d4" style="font-size:11.5px;line-height:1.45;">
+            <span style="font-family:var(--font-mono);color:var(--mint);font-weight:700;">THE FULL ARC:</span>
+            $21M Series A (Mar '24) &#8594; $2B (Apr '24) &#8594; $10.2B (Sep '25, post-Windsurf) &#8594; <strong style="color:var(--lime);">$78B (Dec '26)</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: REVENUE & SCALE -->
+      <section class="slide s-revenue" data-ambient="radial-gradient(circle at 25% 25%, rgba(0,219,101,0.34), transparent 55%), radial-gradient(circle at 80% 75%, rgba(0,176,187,0.28), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:240px;height:240px;background:#00DB65;top:-50px;right:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:var(--emerald);">02 / HYPERGROWTH IN REAL NUMBERS</span>
+          <div class="anim d2">
+            <div class="mega-stat" style="color:#fff;">$<span class="count-up" data-target="1.4" data-decimals="1">0</span>B+</div>
+            <p class="subhead" style="margin-top:4px;">Annualized revenue run-rate — up from <strong>$1M</strong> in Sep 2024.</p>
+          </div>
+
+          <div class="bar-chart anim d3" id="revChart">
+            <div class="bar-col">
+              <span class="bar-val">$1M</span>
+              <div class="bar-track"><div class="bar-fill" data-h="5%"></div></div>
+              <span class="bar-lbl">Sep '24</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">$73M</span>
+              <div class="bar-track"><div class="bar-fill" data-h="12%"></div></div>
+              <span class="bar-lbl">Jun '25</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">$492M</span>
+              <div class="bar-track"><div class="bar-fill" data-h="40%"></div></div>
+              <span class="bar-lbl">May '26</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-val">~$900M</span>
+              <div class="bar-track"><div class="bar-fill" data-h="68%"></div></div>
+              <span class="bar-lbl">Sep '26</span>
+            </div>
+            <div class="bar-col peak">
+              <span class="bar-val" style="color:var(--lime);">$1.4B+</span>
+              <div class="bar-track"><div class="bar-fill" data-h="100%"></div></div>
+              <span class="bar-lbl" style="color:var(--lime);font-weight:800;">Dec '26</span>
+            </div>
+          </div>
+
+          <div class="stat-strip anim d4">
+            <div class="stat-box">
+              <div class="num">+95%</div>
+              <div class="lbl">Daily merged Devin PRs in just 3 months (Sep &#8594; Dec '26)</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">40%</div>
+              <div class="lbl">More cost-efficient sessions + &gt;10x enterprise usage in '26</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: TOP 5 PRODUCT RELEASES -->
+      <section class="slide s-releases" data-ambient="radial-gradient(circle at 20% 30%, rgba(49,124,255,0.35), transparent 55%), radial-gradient(circle at 80% 80%, rgba(139,92,246,0.3), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:250px;height:250px;background:#317CFF;top:-70px;right:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:#7AB3FF;">03 / YOUR TOP 5 PRODUCT DROPS</span>
+          <h2 class="hero-title anim d2" style="font-size:31px;">The platform hits<br/>on repeat all year.</h2>
+
+          <div class="top-list anim d3">
+            <div class="top-item">
+              <span class="top-rank" style="color:var(--lime);">1</span>
+              <div class="top-body">
+                <div class="top-title">Devin Bots <span class="top-date">NOV 19</span></div>
+                <div class="top-desc">Fastest-growing product yet — persistent teammates owning iOS/Android parity, bug triage &amp; &lt;150ms P99 latency.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank">2</span>
+              <div class="top-body">
+                <div class="top-title">Devin Desktop <span class="top-date">JUN 2</span></div>
+                <div class="top-desc">Next-gen Windsurf: Agent Command Center, Spaces, Devin Cloud, full IDE &amp; open ACP agent support.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank">3</span>
+              <div class="top-body">
+                <div class="top-title">Devin 2.2 <span class="top-date">FEB 24</span></div>
+                <div class="top-desc">3x faster startup, Linux desktop computer-use E2E testing with recordings, and Devin Review Autofix.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank">4</span>
+              <div class="top-body">
+                <div class="top-title">Devin Oncall GA <span class="top-date">OCT 19</span></div>
+                <div class="top-desc">Autonomous incident responders watching Slack, Teams, PagerDuty &amp; Incident.io around the clock.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank">5</span>
+              <div class="top-body">
+                <div class="top-title">Fusion Harness (Desktop &amp; CLI) <span class="top-date">SEP 11</span></div>
+                <div class="top-desc">Dual-agent lead + sidekick harness delivering up to 39% higher efficiency on coding benchmarks.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: FRONTIER MODELS (SWE-2 FAMILY) -->
+      <section class="slide s-models" data-ambient="radial-gradient(circle at 25% 20%, rgba(24,226,153,0.28), transparent 50%), radial-gradient(circle at 80% 80%, rgba(139,92,246,0.34), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:250px;height:250px;background:#8B5CF6;bottom:-80px;right:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:var(--mint);">04 / OUR FRONTIER MODEL ERA</span>
+          <h2 class="hero-title anim d2" style="font-size:32px;">Meet the <span style="color:var(--mint);">SWE-2</span><br/>super-family.</h2>
+          <p class="subhead anim d2" style="font-size:13px;">Multi-trillion-parameter RL pushing the Pareto frontier of coding intelligence, speed &amp; cost.</p>
+
+          <div class="model-grid anim d3">
+            <div class="model-card full" style="background:linear-gradient(135deg,rgba(0,219,101,0.16),rgba(49,124,255,0.14));border-color:rgba(0,219,101,0.4);">
+              <span class="model-tag">NOV 24 · FLAGSHIP + CYBER + ULTRAFAST</span>
+              <span class="model-name">SWE-2.1</span>
+              <span class="model-stat">Pure RL on Kimi K3 · <strong>80% on ExploitBench</strong> · major FrontierCode 2.0 &amp; Terminal-Bench 4.1 leaps · rolls out <strong>SWE-2.1 Cyber</strong> for defenders.</span>
+            </div>
+
+            <div class="model-card">
+              <span class="model-tag">SEP 10</span>
+              <span class="model-name">SWE-2</span>
+              <span class="model-stat"><strong>92.8%</strong> Terminal-Bench 2.1 · <strong>64% cheaper</strong> than Fable 5.1 · trains all effort levels in one RL run.</span>
+            </div>
+
+            <div class="model-card">
+              <span class="model-tag">NOV 4</span>
+              <span class="model-name">SWE-2 Flash</span>
+              <span class="model-stat">Fully American model · <strong>3x speed</strong> &amp; <strong>1/5 cost</strong> of SWE-2 · beats 3x larger open-weight models.</span>
+            </div>
+
+            <div class="model-card full">
+              <span class="model-tag">OCT 27 · BENCHMARK</span>
+              <span class="model-name">FrontierCode 2.0</span>
+              <span class="model-stat">New open-source maintainer-graded benchmark measuring whether agent code is genuinely mergeable.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: CYBERSECURITY PLOT TWIST -->
+      <section class="slide s-security" data-ambient="radial-gradient(circle at 20% 25%, rgba(255,77,109,0.36), transparent 55%), radial-gradient(circle at 85% 80%, rgba(139,92,246,0.28), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:270px;height:270px;background:#FF4D6D;top:-70px;right:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="badge coral anim d1">PLOT TWIST OF 2026</span>
+          <h2 class="hero-title anim d2" style="font-size:31px;">Securing the<br/>world's software.</h2>
+
+          <div class="stat-strip anim d3">
+            <div class="stat-box" style="border-color:rgba(255,77,109,0.4);">
+              <div class="num" style="color:#FF758F;">20%</div>
+              <div class="lbl">of all Devin sessions now involve security work</div>
+            </div>
+            <div class="stat-box" style="border-color:rgba(255,77,109,0.4);">
+              <div class="num" style="color:#FF758F;">5x</div>
+              <div class="lbl">Devin Security scan growth in just 2 months</div>
+            </div>
+          </div>
+
+          <div class="top-list anim d4">
+            <div class="top-item" style="border-color:rgba(255,77,109,0.45);background:rgba(255,77,109,0.14);">
+              <span class="top-rank" style="color:#FF8FA3;font-size:15px;">DEC 16</span>
+              <div class="top-body">
+                <div class="top-title">Acquiring Zellic &amp; V12</div>
+                <div class="top-desc">World's best competitive hackers + DARPA AI Cyber Challenge autonomous vuln agent powering Devin Red Teaming.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="color:#FF8FA3;font-size:15px;">OCT 26</span>
+              <div class="top-body">
+                <div class="top-title">Devin Security 2.0</div>
+                <div class="top-desc">Living threat models, Claude Mythos deep scans &amp; hundreds of millions in free enterprise security credits.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="color:#FF8FA3;font-size:15px;">JUL 1</span>
+              <div class="top-body">
+                <div class="top-title">Devin Security Swarm</div>
+                <div class="top-desc">Parallel agents chaining business-logic exploits, verifying in sandboxes &amp; shipping patches at 30% lower cost.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: SHIPPING VELOCITY -->
+      <section class="slide s-velocity" data-ambient="radial-gradient(circle at 25% 25%, rgba(0,176,187,0.35), transparent 55%), radial-gradient(circle at 80% 75%, rgba(0,219,101,0.3), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:240px;height:240px;background:#00B0BB;top:-50px;left:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:var(--mint);">05 / RELENTLESS SHIPPING VELOCITY</span>
+          <div class="anim d2">
+            <div class="mega-stat" style="color:var(--mint);"><span class="count-up" data-target="108" data-decimals="0">0</span></div>
+            <p class="subhead">Official release-note drops in 2026 — <strong>326+ documented features</strong> (~2+ ships every single week).</p>
+          </div>
+
+          <div class="glass-card anim d3">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--lime);font-weight:700;margin-bottom:8px;">SHIPPED TO DEVIN IN 2026</div>
+            <div class="tag-cloud">
+              <span class="feat-chip pop">Devin Bots</span>
+              <span class="feat-chip pop">Devin Apps</span>
+              <span class="feat-chip pop">Devin Review (5 Git hosts)</span>
+              <span class="feat-chip">Enterprise Budgets</span>
+              <span class="feat-chip">Access &amp; Sharing</span>
+              <span class="feat-chip pop">Red Teaming</span>
+              <span class="feat-chip">Devin Ultra + ZDR</span>
+              <span class="feat-chip">Side-by-side Sessions</span>
+              <span class="feat-chip">Filmstrip Computer Tab</span>
+              <span class="feat-chip pop">Browser Preview Element Picker</span>
+              <span class="feat-chip">Terraform Provider</span>
+              <span class="feat-chip">GitLab Merge Trains</span>
+              <span class="feat-chip">Bitbucket &amp; Azure DevOps</span>
+              <span class="feat-chip">Jira Rovo &amp; Incident.io</span>
+              <span class="feat-chip">Thai Wiki &amp; Traditional Chinese UI</span>
+            </div>
+          </div>
+
+          <p class="anim d4" style="font-size:12px;opacity:0.78;line-height:1.4;">
+            From Jan 9's first drop all the way to Dec 16 — the changelog barely took a breath.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: PUBLIC CUSTOMERS HALL OF FAME (ENTERPRISE TITANS) -->
+      <section class="slide s-customers-1" data-ambient="radial-gradient(circle at 20% 20%, rgba(49,124,255,0.4), transparent 55%), radial-gradient(circle at 80% 80%, rgba(0,219,101,0.25), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:260px;height:260px;background:#317CFF;top:-60px;right:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:#85B8FF;">06 / PUBLIC CUSTOMERS HALL OF FAME</span>
+          <h2 class="hero-title anim d2" style="font-size:29px;">Enterprise titans<br/>shipping at scale.</h2>
+
+          <div class="cust-grid anim d3">
+            <div class="cust-card">
+              <span class="cust-name">Citi</span>
+              <span class="cust-metric">14,000 engineers</span>
+              <span class="cust-detail">30% tech vendor spend saved · &gt;20x ROI</span>
+            </div>
+            <div class="cust-card">
+              <span class="cust-name">Wayfair</span>
+              <span class="cust-metric">40,000+ PRs merged</span>
+              <span class="cust-detail">1,600+ engineers · regression 2 wks &#8594; 1 hr</span>
+            </div>
+            <div class="cust-card">
+              <span class="cust-name">Lowe's</span>
+              <span class="cust-metric">3,500 engineers</span>
+              <span class="cust-detail">Building more &amp; shipping faster with Devin</span>
+            </div>
+            <div class="cust-card">
+              <span class="cust-name">Gap Inc.</span>
+              <span class="cust-metric">Millions recovered</span>
+              <span class="cust-detail">Peak Black Friday reliability at 1,500+ orders/min</span>
+            </div>
+            <div class="cust-card">
+              <span class="cust-name">Nubank</span>
+              <span class="cust-metric">12x efficiency · 20x ROI</span>
+              <span class="cust-detail">Refactored 8-yr monolith ETL in weeks, not years</span>
+            </div>
+            <div class="cust-card">
+              <span class="cust-name">The Access Group</span>
+              <span class="cust-metric">5x eng output</span>
+              <span class="cust-detail">Across 250 products &amp; 2,000+ engineers</span>
+            </div>
+          </div>
+
+          <div class="glass-card anim d4" style="font-size:11.5px;font-style:italic;line-height:1.4;">
+            "The teams are truly flying and it's crazy how much we're getting done."
+            <div style="font-style:normal;opacity:0.65;font-size:10px;margin-top:3px;">— Victor Andreoni Paseka, Director of Software Engineering</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: MORE BREAKTHROUGH CUSTOMERS & GLOBAL ROSTER -->
+      <section class="slide s-customers-2" data-ambient="radial-gradient(circle at 25% 20%, rgba(139,92,246,0.38), transparent 55%), radial-gradient(circle at 80% 80%, rgba(255,77,109,0.28), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="bg-orb" style="width:240px;height:240px;background:#A855F7;bottom:-60px;left:-60px;"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:#E0B3FF;">07 / BREAKTHROUGH CUSTOMER WINS</span>
+          <h2 class="hero-title anim d2" style="font-size:29px;">From rockets to<br/>retail to fintech.</h2>
+
+          <div class="top-list anim d3">
+            <div class="top-item">
+              <span class="top-rank" style="color:var(--lime);font-size:15px;">80%</span>
+              <div class="top-body">
+                <div class="top-title">Modal</div>
+                <div class="top-desc">80% of incidents investigated by Devin before an engineer even opens the thread.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="color:var(--mint);font-size:15px;">100%</span>
+              <div class="top-body">
+                <div class="top-title">Serval</div>
+                <div class="top-desc">Took a browser agent from 24% to 100% in two days using Devin Bots.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="color:#7AB3FF;font-size:15px;">10x</span>
+              <div class="top-body">
+                <div class="top-title">RV Tech (Rivian &amp; VW JV)</div>
+                <div class="top-desc">10x'ed testing velocity for next-gen software-defined vehicles.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="color:#FF8FA3;font-size:14px;">300k+</span>
+              <div class="top-body">
+                <div class="top-title">Ita&uacute;</div>
+                <div class="top-desc">300,000+ repos documented, 6x faster .NET &#8594; Java migration &amp; 70% of security vulns auto-remediated.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim d4">
+            <div style="font-family:var(--font-mono);font-size:9.5px;opacity:0.7;margin-bottom:5px;letter-spacing:0.08em;">ALSO BUILDING &amp; PARTNERING WITH COGNITION</div>
+            <div class="marquee-box">
+              <div class="marquee-track">
+                <span class="marquee-item">NVIDIA <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Goldman Sachs <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">NASA <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">US Navy <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">GE Aerospace <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Mercedes-Benz <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Elevance Health <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Fireworks <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Decagon <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Mercor <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Gamma <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">AngelList <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Ripple Treasury <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Crosby <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Cognizant <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Infosys <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">LTM <span class="marquee-dot">&#9679;</span></span>
+                <!-- duplicate for seamless loop -->
+                <span class="marquee-item">NVIDIA <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Goldman Sachs <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">NASA <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">US Navy <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">GE Aerospace <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Mercedes-Benz <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Elevance Health <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Fireworks <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Decagon <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Mercor <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Gamma <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">AngelList <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Ripple Treasury <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Crosby <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Cognizant <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">Infosys <span class="marquee-dot">&#9679;</span></span>
+                <span class="marquee-item">LTM <span class="marquee-dot">&#9679;</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: FUN & QUIRKY SUPERLATIVES / AURA -->
+      <section class="slide s-fun" data-ambient="radial-gradient(circle at 50% 25%, rgba(0,219,101,0.34), transparent 50%), radial-gradient(circle at 50% 80%, rgba(139,92,246,0.36), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:var(--amber);">08 / YOUR 2026 ENGINEERING AURA</span>
+
+          <div class="anim d2" style="text-align:center;">
+            <div class="aura-orb"></div>
+            <div style="font-size:21px;font-weight:900;letter-spacing:-0.02em;margin-top:8px;">Autonomous Overdrive</div>
+            <div style="font-size:11.5px;opacity:0.75;">Emerald Velocity · Cobalt Scale · Cyber Coral</div>
+          </div>
+
+          <div class="top-list anim d3">
+            <div class="top-item">
+              <span class="top-rank" style="font-size:16px;">&#127918;</span>
+              <div class="top-body">
+                <div class="top-title">Wildest Changelog Drop</div>
+                <div class="top-desc">Game controllers in the Computer viewer (Dec 10) &amp; Devin setting itself reminders (Nov 11).</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="font-size:16px;">&#129430;</span>
+              <div class="top-body">
+                <div class="top-title">Greatest Range Award</div>
+                <div class="top-desc">Modernizing Fortune 500 COBOL mainframes in April &#8594; DARPA cyber defense agents in December.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="font-size:16px;">&#128293;</span>
+              <div class="top-body">
+                <div class="top-title">Fastest Rookie of the Year</div>
+                <div class="top-desc">Devin Bots launched Nov 19 and became Cognition's fastest-growing product in under 2 weeks.</div>
+              </div>
+            </div>
+            <div class="top-item">
+              <span class="top-rank" style="font-size:16px;">&#9889;</span>
+              <div class="top-body">
+                <div class="top-title">Most Dramatic Pilot Expansion</div>
+                <div class="top-desc">Wayfair planned a 20-engineer pilot — ended up scaling to 1,600+ engineers &amp; 40,000+ merged PRs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: MONTH-BY-MONTH TIMELINE -->
+      <section class="slide s-timeline" data-ambient="radial-gradient(circle at 20% 30%, rgba(0,176,187,0.32), transparent 55%), radial-gradient(circle at 80% 70%, rgba(49,124,255,0.3), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="slide-inner top-align">
+          <span class="eyebrow anim d1" style="color:var(--mint);">09 / THE 2026 REEL</span>
+          <h2 class="hero-title anim d2" style="font-size:28px;">Every chapter of 2026.</h2>
+
+          <div class="timeline-scroll anim d3">
+            <div class="tl-row"><span class="tl-mo">JAN</span><span class="tl-txt"><strong>Infosys &amp; Cognizant</strong> global enterprise partnerships kick off the year.</span></div>
+            <div class="tl-row"><span class="tl-mo">FEB</span><span class="tl-txt"><strong>Devin 2.2</strong> drops: 3x faster startup, Linux desktop computer-use testing &amp; Review Autofix.</span></div>
+            <div class="tl-row"><span class="tl-mo">APR</span><span class="tl-txt"><strong>COBOL modernization</strong> at Fortune 500s, <strong>Devin in Windsurf</strong>, and <strong>Mercedes-Benz</strong> partnership.</span></div>
+            <div class="tl-row funding"><span class="tl-mo">MAY</span><span class="tl-txt"><strong>Series D: $1B+ at $26B</strong> valuation ($492M run-rate, &gt;10x enterprise usage).</span></div>
+            <div class="tl-row"><span class="tl-mo">JUN</span><span class="tl-txt"><strong>Devin Desktop</strong> launches — next-gen Windsurf + Agent Command Center + ACP.</span></div>
+            <div class="tl-row sec"><span class="tl-mo">JUL</span><span class="tl-txt"><strong>Devin Security Swarm</strong> debuts + <strong>LTM</strong> cyber partnership across top global banks.</span></div>
+            <div class="tl-row funding"><span class="tl-mo">SEP</span><span class="tl-txt"><strong>Series E: $2B+ at $48B</strong> (~$900M run-rate) + <strong>SWE-2</strong> &amp; <strong>Fusion Harness</strong> launch!</span></div>
+            <div class="tl-row sec"><span class="tl-mo">OCT</span><span class="tl-txt"><strong>Devin Oncall GA</strong>, <strong>Devin Security 2.0</strong> (Mythos scans), <strong>FrontierCode 2.0</strong> &amp; Budgets.</span></div>
+            <div class="tl-row"><span class="tl-mo">NOV</span><span class="tl-txt"><strong>SWE-2 Flash</strong>, <strong>Devin Bots</strong> (fastest-growing product!), <strong>SWE-2.1</strong> &amp; Access/Sharing.</span></div>
+            <div class="tl-row funding"><span class="tl-mo">DEC</span><span class="tl-txt"><strong>$3B+ at $78B</strong> ($1.4B+ ARR) + <strong>Zellic &amp; V12 acquisition</strong> to secure the world's software!</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: SHAREABLE WRAPPED POSTER -->
+      <section class="slide s-poster" data-ambient="radial-gradient(circle at 20% 20%, rgba(0,219,101,0.34), transparent 50%), radial-gradient(circle at 80% 80%, rgba(204,255,0,0.22), transparent 50%), #05060A">
+        <div class="bg-grid"></div>
+        <div class="slide-inner top-align" style="gap:11px;">
+          <span class="eyebrow anim d1" style="color:var(--emerald);text-align:center;">10 / YOUR SHAREABLE WRAPPED CARD</span>
+
+          <div class="poster-card theme-obsidian anim d2" id="posterCard">
+            <div class="poster-top">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <svg viewBox="0 0 425 425" width="20" height="20" fill="none">
+                  <path d="M70 159.333V91.3471C70 88.3592 71.594 85.5983 74.1816 84.1044L133.043 50.1205C135.631 48.6265 138.819 48.6265 141.407 50.1205L200.269 84.1044C202.856 85.5983 204.45 88.3592 204.45 91.3471V126.068C204.708 137.606 210.806 148.734 221.531 154.926C232.256 161.117 244.942 160.834 255.063 155.289L285.132 137.929C287.719 136.435 290.907 136.435 293.495 137.929L352.357 171.913C354.944 173.406 356.538 176.167 356.538 179.155V247.123C356.538 250.111 354.944 252.872 352.357 254.366L293.495 288.35C290.907 289.844 287.719 289.844 285.132 288.35L255.306 271.13C245.146 265.456 232.344 265.117 221.534 271.358C210.809 277.55 204.711 288.678 204.453 300.215V334.926C204.453 337.914 202.859 340.675 200.271 342.169L141.41 376.153C138.822 377.647 135.634 377.647 133.046 376.153L74.1845 342.169C71.5969 340.675 70.0028 337.914 70.0028 334.926V266.959C70.0029 263.971 71.5969 261.21 74.1845 259.716L133.046 225.732C135.634 224.238 138.822 224.238 141.41 225.732L171.547 243.132C181.656 248.638 194.306 248.906 205.005 242.729C215.815 236.488 221.922 225.231 222.088 213.595C221.83 202.057 215.732 189.737 205.008 183.545C194.283 177.353 181.597 177.636 171.476 183.181L141.269 200.72C138.67 202.229 135.461 202.228 132.864 200.716L74.1576 166.562C71.5835 165.065 70 162.311 70 159.333Z" fill="currentColor"/>
+                </svg>
+                <span style="font-weight:900;font-size:14px;letter-spacing:-0.02em;">Cognition &amp; Devin</span>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:10px;font-weight:800;opacity:0.75;">2026 WRAPPED</span>
+            </div>
+
+            <div class="poster-grid">
+              <div class="poster-stat"><div class="v">$78B</div><div class="k">Valuation</div></div>
+              <div class="poster-stat"><div class="v">$1.4B+</div><div class="k">Run-Rate ARR</div></div>
+              <div class="poster-stat"><div class="v">$6B+</div><div class="k">Raised in 2026</div></div>
+              <div class="poster-stat"><div class="v">108</div><div class="k">Release Drops</div></div>
+            </div>
+
+            <div class="poster-cols">
+              <div>
+                <h4>Top Launches</h4>
+                <ol>
+                  <li>Devin Bots</li>
+                  <li>Devin Desktop</li>
+                  <li>SWE-2 / 2.1 / Flash</li>
+                  <li>Devin Security 2.0</li>
+                  <li>Zellic &amp; V12 Acq.</li>
+                </ol>
+              </div>
+              <div>
+                <h4>Headline Customers</h4>
+                <ol>
+                  <li>Citi (14k engs)</li>
+                  <li>Wayfair (40k+ PRs)</li>
+                  <li>Lowe's (3.5k engs)</li>
+                  <li>Gap Inc. &amp; Nubank</li>
+                  <li>NVIDIA · NASA · Navy</li>
+                </ol>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:9px;opacity:0.7;padding-top:4px;border-top:1px solid rgba(128,128,128,0.25);">
+              <span>AURA: AUTONOMOUS OVERDRIVE</span>
+              <span>cognition.com</span>
+            </div>
+          </div>
+
+          <div class="theme-swatches anim d3" aria-label="Choose poster theme">
+            <button class="swatch active" data-theme="obsidian" style="background:linear-gradient(135deg,#0A0F14,#00DB65);" title="Obsidian Emerald"></button>
+            <button class="swatch" data-theme="cobalt" style="background:linear-gradient(135deg,#1F51FF,#4F1D9E);" title="Electric Cobalt"></button>
+            <button class="swatch" data-theme="emerald" style="background:linear-gradient(135deg,#00DB65,#CCFF00);" title="Acid Emerald"></button>
+            <button class="swatch" data-theme="cream" style="background:linear-gradient(135deg,#FAF6EE,#D6CCB6);" title="Editorial Cream"></button>
+          </div>
+
+          <div class="action-row anim d4">
+            <button class="cta-btn" id="downloadBtn">Download Poster (PNG)</button>
+            <button class="cta-btn secondary" id="replayBtn">Replay &#8634;</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Cognition footer -->
+    <div class="story-footer">
+      <span>devin.ai</span>
+      <span class="slide-counter" id="slideCounter">DECEMBER 2026</span>
+    </div>
+  </div>
+
+  <button class="nav-arrow" id="nextBtn" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progressRow = document.getElementById('progressRow');
+  const ambientBg = document.getElementById('ambientBg');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playBtn = document.getElementById('playBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const slideCounter = document.getElementById('slideCounter');
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const ctx = confettiCanvas.getContext('2d');
+
+  const SLIDE_DURATION = 7500; // ms per slide when auto-playing
+  let current = 0;
+  let isPlaying = false; // starts paused on cover until user clicks Unwrap or presses Next
+  let soundOn = false;
+  let elapsed = 0;
+  let lastTick = performance.now();
+  let audioCtx = null;
+
+  // Build progress segments
+  const fills = slides.map((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'progress-seg';
+    const fill = document.createElement('div');
+    fill.className = 'progress-fill';
+    seg.appendChild(fill);
+    seg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goTo(i);
+    });
+    progressRow.appendChild(seg);
+    return { seg, fill };
+  });
+
+  // ===== 126 BPM Web Audio Techno Beat Engine =====
+  const BPM = 126;
+  const STEP_SEC = 60 / BPM / 4; // 16th-note step
+  let masterGain = null;
+  let noiseBuffer = null;
+  let seqTimer = null;
+  let nextNoteTime = 0;
+  let currentStep = 0;
+
+  // Slide-adaptive chord roots (in Hz) so the beat evolves across slides
+  const SLIDE_ROOTS = [
+    55.00, // A1  (Cover)
+    65.41, // C2  (Fundraising)
+    73.42, // D2  (Revenue)
+    61.74, // B1  (Top Releases)
+    55.00, // A1  (SWE-2 Models)
+    49.00, // G1  (Cybersecurity)
+    65.41, // C2  (Shipping Velocity)
+    73.42, // D2  (Customers 1)
+    61.74, // B1  (Customers 2)
+    82.41, // E2  (Aura / Fun)
+    65.41, // C2  (Timeline)
+    55.00  // A1  (Poster)
+  ];
+  const BASS_PATTERN = [1, 0, 1, 0,  0, 1, 0, 1,  1, 0, 1, 1,  0, 1, 0, 1];
+  const BASS_SEMITONES = [0, 0, 12, 0,  0, 7, 0, 10,  0, 0, 12, 7,  0, 10, 0, 5];
+  const ARP_SEMITONES = [0, 12, 15, 19,  24, 19, 15, 12,  0, 10, 15, 19,  22, 19, 15, 10];
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.42;
+      masterGain.connect(audioCtx.destination);
+
+      // Pre-generate white noise buffer for hi-hats & claps
+      const bufLen = audioCtx.sampleRate * 0.5;
+      noiseBuffer = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function trigKick(t) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(155, t);
+    osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+    g.gain.setValueAtTime(0.95, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + 0.29);
+  }
+
+  function trigHat(t, open) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(open ? 6800 : 8800, t);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(open ? 0.22 : 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.16 : 0.045));
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(masterGain);
+    src.start(t);
+    src.stop(t + (open ? 0.17 : 0.05));
+  }
+
+  function trigClap(t) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const bp = audioCtx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1450, t);
+    bp.Q.setValueAtTime(1.4, t);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(masterGain);
+    src.start(t);
+    src.stop(t + 0.14);
+  }
+
+  function trigBass(t, step) {
+    const root = SLIDE_ROOTS[current] || 55;
+    const semi = BASS_SEMITONES[step];
+    const freq = root * Math.pow(2, semi / 12);
+    const osc = audioCtx.createOscillator();
+    const flt = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, t);
+    flt.type = 'lowpass';
+    flt.Q.setValueAtTime(6.5, t);
+    flt.frequency.setValueAtTime(1100, t);
+    flt.frequency.exponentialRampToValueAtTime(190, t + 0.11);
+    g.gain.setValueAtTime(0.28, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    osc.connect(flt);
+    flt.connect(g);
+    g.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + 0.13);
+  }
+
+  function trigArp(t, step) {
+    const root = (SLIDE_ROOTS[current] || 55) * 4;
+    const semi = ARP_SEMITONES[step];
+    const freq = root * Math.pow(2, semi / 12);
+    const osc = audioCtx.createOscillator();
+    const flt = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, t);
+    flt.type = 'lowpass';
+    const sweep = 900 + Math.sin(t * 1.4) * 550;
+    flt.frequency.setValueAtTime(Math.max(450, sweep), t);
+    flt.Q.setValueAtTime(3.2, t);
+    g.gain.setValueAtTime(0.075, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.105);
+    osc.connect(flt);
+    flt.connect(g);
+    g.connect(masterGain);
+    osc.start(t);
+    osc.stop(t + 0.11);
+  }
+
+  function scheduleStep(step, t) {
+    // 4-on-the-floor kick on steps 0, 4, 8, 12
+    if (step % 4 === 0) trigKick(t);
+    // Crisp offbeat open hat on 2, 6, 10, 14 and closed hat on other steps
+    if (step % 4 === 2) trigHat(t, true);
+    else if (step % 2 === 1) trigHat(t, false);
+    // Snappy clap on beats 2 & 4 (steps 4 & 12)
+    if (step === 4 || step === 12) trigClap(t);
+    // Driving acid bassline
+    if (BASS_PATTERN[step]) trigBass(t, step);
+    // Sparkling techno arpeggio (kicks in after cover slide)
+    if (current > 0 && (step % 2 === 0 || step === 15)) trigArp(t, step);
+  }
+
+  function scheduler() {
+    while (nextNoteTime < audioCtx.currentTime + 0.12) {
+      scheduleStep(currentStep, nextNoteTime);
+      nextNoteTime += STEP_SEC;
+      currentStep = (currentStep + 1) % 16;
+    }
+  }
+
+  function startBeat() {
+    try {
+      ensureAudio();
+      if (soundOn && seqTimer) return;
+      soundOn = true;
+      currentStep = 0;
+      nextNoteTime = audioCtx.currentTime + 0.04;
+      seqTimer = setInterval(scheduler, 25);
+      soundBtn.innerHTML = '&#128266;';
+      soundBtn.classList.add('playing');
+    } catch (_) {}
+  }
+
+  function stopBeat() {
+    soundOn = false;
+    if (seqTimer) {
+      clearInterval(seqTimer);
+      seqTimer = null;
+    }
+    soundBtn.innerHTML = '&#128263;';
+    soundBtn.classList.remove('playing');
+  }
+
+  // Punchy synth riser/drop hit when changing slides
+  function playChime(index) {
+    if (!soundOn || !audioCtx) return;
+    try {
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      const base = (SLIDE_ROOTS[index] || 55) * 4;
+      osc.frequency.setValueAtTime(base * 0.75, t);
+      osc.frequency.exponentialRampToValueAtTime(base * 2, t + 0.14);
+      g.gain.setValueAtTime(0.09, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + 0.19);
+    } catch (_) {}
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && soundOn) stopBeat();
+  });
+
+  // Confetti burst for celebration slides
+  let particles = [];
+  function resizeCanvas() {
+    const frame = document.getElementById('storyFrame');
+    confettiCanvas.width = frame.clientWidth;
+    confettiCanvas.height = frame.clientHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function burstConfetti() {
+    const colors = ['#00DB65', '#CCFF00', '#317CFF', '#8B5CF6', '#FF4D6D', '#FFFFFF'];
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+        y: confettiCanvas.height * 0.28,
+        vx: (Math.random() - 0.5) * 7,
+        vy: -Math.random() * 7 - 2,
+        size: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        life: 1
+      });
+    }
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    particles = particles.filter(p => p.life > 0.02);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.rot += p.vr;
+      p.life -= 0.012;
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    }
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+
+  // Animate count-up numbers in active slide
+  function animateCountUps(slideEl) {
+    slideEl.querySelectorAll('.count-up').forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const start = performance.now();
+      const dur = 900;
+      function step(now) {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // Animate bar chart on revenue slide
+  function animateBars(slideEl) {
+    slideEl.querySelectorAll('.bar-fill').forEach(bar => {
+      bar.style.height = '0%';
+      setTimeout(() => { bar.style.height = bar.dataset.h; }, 120);
+    });
+  }
+
+  function updatePlayIcon() {
+    playBtn.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
+  }
+
+  function goTo(index, startAutoplay = false) {
+    if (index < 0 || index >= slides.length) return;
+    current = index;
+    elapsed = 0;
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    fills.forEach(({ seg, fill }, i) => {
+      seg.classList.toggle('done', i < current);
+      fill.style.width = i < current ? '100%' : '0%';
+    });
+
+    const activeSlide = slides[current];
+    if (activeSlide.dataset.ambient) {
+      ambientBg.style.background = activeSlide.dataset.ambient;
+    }
+
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    slideCounter.textContent = current === 0 ? 'DECEMBER 2026' : `${current + 1} / ${slides.length}`;
+
+    animateCountUps(activeSlide);
+    animateBars(activeSlide);
+    playChime(current);
+
+    // Burst confetti on Valuation ($78B), Revenue ($1.4B+), and Final Poster slides
+    if (current === 1 || current === 2 || current === slides.length - 1) {
+      setTimeout(burstConfetti, 220);
+    }
+
+    if (startAutoplay) {
+      isPlaying = true;
+      updatePlayIcon();
+    }
+    if (current === slides.length - 1) {
+      // pause autoplay on final shareable card so user can customize & download
+      isPlaying = false;
+      fills[current].fill.style.width = '100%';
+      updatePlayIcon();
+    }
+  }
+
+  // Auto-advance loop
+  function tick(now) {
+    const dt = now - lastTick;
+    lastTick = now;
+    if (isPlaying && current < slides.length - 1) {
+      elapsed += dt;
+      const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+      fills[current].fill.style.width = pct + '%';
+      if (elapsed >= SLIDE_DURATION) {
+        goTo(current + 1);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // Navigation listeners
+  document.getElementById('startBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    startBeat();
+    goTo(1, true);
+  });
+  document.getElementById('replayBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    goTo(0, false);
+  });
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+  document.getElementById('tapLeft').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('tapRight').addEventListener('click', () => {
+    if (current === 0) goTo(1, true);
+    else goTo(current + 1);
+  });
+
+  playBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (current === slides.length - 1) {
+      goTo(0, true);
+      return;
+    }
+    isPlaying = !isPlaying;
+    updatePlayIcon();
+  });
+
+  soundBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (soundOn) stopBeat();
+    else startBeat();
+  });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      if (current === 0) { startBeat(); goTo(1, true); }
+      else goTo(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      goTo(current - 1);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      isPlaying = !isPlaying;
+      updatePlayIcon();
+    } else if (e.key.toLowerCase() === 'm') {
+      if (soundOn) stopBeat();
+      else startBeat();
+    }
+  });
+
+  // Touch swipe support
+  let touchX = null;
+  const frameEl = document.getElementById('storyFrame');
+  frameEl.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  frameEl.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (dx < -45) goTo(current + 1);
+    else if (dx > 45) goTo(current - 1);
+    touchX = null;
+  });
+
+  // Poster theme switcher
+  let currentTheme = 'obsidian';
+  const posterCard = document.getElementById('posterCard');
+  document.querySelectorAll('.swatch').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTheme = btn.dataset.theme;
+      posterCard.className = `poster-card theme-${currentTheme} anim d2`;
+    });
+  });
+
+  // High-res PNG Poster generator (1080x1350)
+  document.getElementById('downloadBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const W = 1080, H = 1350;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+
+    const palettes = {
+      obsidian: { bg1: '#0A0F14', bg2: '#0E2920', bg3: '#111D3A', fg: '#FFFFFF', accent: '#00DB65', sub: 'rgba(255,255,255,0.72)', box: 'rgba(255,255,255,0.09)' },
+      cobalt:   { bg1: '#0B1B4B', bg2: '#1F51FF', bg3: '#4F1D9E', fg: '#FFFFFF', accent: '#CCFF00', sub: 'rgba(255,255,255,0.78)', box: 'rgba(255,255,255,0.12)' },
+      emerald:  { bg1: '#00DB65', bg2: '#18E299', bg3: '#CCFF00', fg: '#06170E', accent: '#06170E', sub: 'rgba(6,23,14,0.74)', box: 'rgba(6,23,14,0.10)' },
+      cream:    { bg1: '#FAF6EE', bg2: '#EFE8D8', bg3: '#E4DAC5', fg: '#111318', accent: '#008A40', sub: 'rgba(17,19,24,0.7)', box: 'rgba(17,19,24,0.07)' }
+    };
+    const p = palettes[currentTheme] || palettes.obsidian;
+
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, p.bg1);
+    grad.addColorStop(0.55, p.bg2);
+    grad.addColorStop(1, p.bg3);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+
+    // Subtle grid
+    g.strokeStyle = currentTheme === 'cream' || currentTheme === 'emerald' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)';
+    g.lineWidth = 1;
+    for (let x = 0; x < W; x += 54) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = 0; y < H; y += 54) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+
+    // Header
+    g.fillStyle = p.fg;
+    g.font = '900 44px Inter, -apple-system, sans-serif';
+    g.fillText('Cognition & Devin', 80, 125);
+    g.fillStyle = p.accent;
+    g.font = '800 28px monospace';
+    g.fillText('2026 WRAPPED', 775, 122);
+
+    g.fillStyle = p.sub;
+    g.font = '500 28px Inter, -apple-system, sans-serif';
+    g.fillText('The year cloud agents became a team of coworkers.', 80, 178);
+
+    // 4 Hero Stat Cards
+    const stats = [
+      ['$78B', 'VALUATION (3X IN 6 MO)'],
+      ['$1.4B+', 'ANNUALIZED RUN-RATE'],
+      ['$6B+', 'RAISED ACROSS 3 ROUNDS'],
+      ['108', '2026 RELEASE DROPS']
+    ];
+    stats.forEach(([v, k], idx) => {
+      const col = idx % 2, row = Math.floor(idx / 2);
+      const x = 80 + col * 475, y = 240 + row * 195;
+      g.fillStyle = p.box;
+      g.beginPath();
+      g.roundRect(x, y, 445, 168, 26);
+      g.fill();
+      g.fillStyle = p.fg;
+      g.font = '900 72px Inter, -apple-system, sans-serif';
+      g.fillText(v, x + 34, y + 98);
+      g.fillStyle = p.sub;
+      g.font = '700 21px monospace';
+      g.fillText(k, x + 34, y + 138);
+    });
+
+    // Two Columns
+    const leftItems = ['1. Devin Bots', '2. Devin Desktop', '3. SWE-2 / 2.1 / Flash', '4. Devin Security 2.0', '5. Zellic & V12 Acq.'];
+    const rightItems = ['1. Citi (14k engs, >20x ROI)', '2. Wayfair (40k+ PRs)', '3. Lowe\'s (3,500 engs)', '4. Gap Inc. & Nubank', '5. NVIDIA · NASA · Navy'];
+
+    g.fillStyle = p.accent;
+    g.font = '800 24px monospace';
+    g.fillText('TOP 2026 LAUNCHES', 80, 710);
+    g.fillText('HEADLINE CUSTOMERS', 555, 710);
+
+    g.fillStyle = p.fg;
+    g.font = '800 32px Inter, -apple-system, sans-serif';
+    leftItems.forEach((t, i) => g.fillText(t, 80, 770 + i * 62));
+    rightItems.forEach((t, i) => g.fillText(t, 555, 770 + i * 62));
+
+    // Aura banner
+    g.fillStyle = p.box;
+    g.beginPath();
+    g.roundRect(80, 1110, 920, 105, 22);
+    g.fill();
+    g.fillStyle = p.sub;
+    g.font = '700 20px monospace';
+    g.fillText('2026 ENGINEERING AURA', 115, 1150);
+    g.fillStyle = p.fg;
+    g.font = '900 36px Inter, -apple-system, sans-serif';
+    g.fillText('Autonomous Overdrive', 115, 1196);
+
+    // Footer
+    g.fillStyle = p.sub;
+    g.font = '700 20px monospace';
+    g.fillText('devin.ai', 80, 1295);
+    g.fillText('cognition.com · DEC 2026', 715, 1295);
+
+    const a = document.createElement('a');
+    a.download = `cognition-devin-2026-wrapped-${currentTheme}.png`;
+    a.href = c.toDataURL('image/png');
+    a.click();
+  });
+
+  // Init slide 0
+  updatePlayIcon();
+  goTo(0, false);
+})();
+</script>
+</body>
+</html>
